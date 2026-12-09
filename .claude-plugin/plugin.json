@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ariadne",
+  "version": "0.1.0",
+  "description": "Guided problem-solving in an Obsidian vault: works through a problem with the user, keeps a dated log from the first step, and distills the ideal path for next time.",
+  "author": {
+    "name": "nemesis398",
+    "url": "https://github.com/nemesis398"
+  },
+  "homepage": "https://github.com/nemesis398/ariadne",
+  "repository": "https://github.com/nemesis398/ariadne",
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "runbook",
+    "problem-solving",
+    "log"
+  ]
+}

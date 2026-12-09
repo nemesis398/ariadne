@@ -1,0 +1,20 @@
+{
+  "areas": {
+    "Work": {
+      "folder": "Work",
+      "language": "de",
+      "shape": "Concept notes with a summary, a diagram and links to runbooks."
+    },
+    "Home": {
+      "folder": "Home",
+      "language": "en",
+      "shape": "One note per machine or service, runbooks beside them."
+    }
+  },
+  "ariadne": {
+    "hubType": "runbook",
+    "logSuffix": { "de": "Verlauf", "en": "Log" },
+    "attachments": "attachments/{area}",
+    "check": "notes-lint"
+  }
+}
