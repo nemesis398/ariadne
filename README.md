@@ -19,11 +19,15 @@ ideal path the way out.
   chat, which has none, the time you give it or the date alone), the exact
   command or setting, what came back, and the detours with their reasons. If
   a session breaks off, the log holds everything up to the last step.
-- **Rereads before each write.** A vault connector that replaces whole files
-  would otherwise erase what changed since the last read.
-- **Checks screenshots before filing them.** Customer names, mail addresses,
-  host names, IP addresses, URLs and credentials stop the upload, and the
-  skill asks you to crop or black them out. Without an upload path, it
+- **Rereads a note right before replacing it**, the log and the hub alike,
+  and merges your edits. A vault connector that replaces whole files would
+  otherwise erase what changed since the last read.
+- **Keeps a live status artifact** where the surface has artifacts: the steps
+  done, the current step and what waits on you, built from the log alone.
+- **Checks screenshots before filing them.** Personal data of third parties
+  (customers, colleagues), customer data and credentials stop the upload, and
+  the skill asks you to crop or black them out. Your own systems' host names,
+  addresses and URLs stay verbatim, in the notes as in the images. Without an upload path, it
   describes the screenshot in words instead, and the description passes the
   same check.
 - **Distills the ideal path** at the end: prerequisites, numbered steps,

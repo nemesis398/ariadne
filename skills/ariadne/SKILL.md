@@ -38,10 +38,12 @@ that refuses dot files and dot folders cannot read it.
 
 When the read fails, tell the user which path you tried and what came back,
 word for word, and ask where the config lives. Do not ask them to create a
-file before you have checked that it is really missing, for example by
-listing the folder or searching the vault for `vault-roles.json`. When the
-file is there but has no `areas` or no `ariadne` key, stop and name the
-missing key; the README shows the shape.
+file before you have checked that it is really missing: list the config's
+folder with the connector's folder tool (`list_folder`, which shows a JSON
+file under Files), then read it with `read_note` under the name the listing
+shows. A full-text search does not help, because it walks only the notes.
+When the file is there but has no `areas` or no `ariadne` key, stop and name
+the missing key; the README shows the shape.
 
 | Key | What it holds |
 | --- | --- |
@@ -102,13 +104,24 @@ Write what happened, including what went wrong. A failed attempt and the
 reason it failed are the most useful part of the log next time, because
 those cost the time.
 
-**Reread the log before each write.** The vault connector replaces a whole
-file on every write, so a write built from an old copy erases what changed
-since. Read the note, append the new entry to what you just read, and write
-it back. The same holds in Claude Code when the user may have edited the note.
+**Reread a note right before you replace it.** This holds for every note:
+the log on each entry, and the hub, which you write at the start and replace
+at the end. The vault connector replaces a whole file on every write, so a
+write built from an old copy erases what changed since. Read the note, keep
+the user's edits, merge your change into what you just read, and write it
+back. The same holds in Claude Code when the user may have edited the note.
 
 **Write after every step, not at the end.** If the chat breaks off, the log
 holds everything up to the last step.
+
+## The status artifact
+
+Where the surface can show artifacts, keep one live status artifact next to
+the chat. It shows the steps done, the current step and what waits on the
+user. Build it from the log alone, so it holds nothing the log lacks, and
+update it after each write to the log. It is a view of the log, never a
+second record: when the two differ, the log is right and the artifact is
+rebuilt from it. Where the surface has no artifacts, skip it.
 
 When the vault has a check (`ariadne.check`, or the connector's check tool in
 a chat), run it after the first write and whenever a note is finished, and
@@ -125,24 +138,31 @@ log entry what it showed, in words, and tell the user it was not filed.
 before it is written.** A description in words leaks the same way an image
 does. Look at the whole image, and at your own description, for:
 
-- customer, company or person names that are not the user's own;
-- mail addresses;
-- host names, domains, IP addresses and URLs of internal systems;
-- usernames, keys, tokens or anything that looks like a credential.
+- personal data of third parties: names, mail addresses, usernames and the
+  like of customers, colleagues or anyone else who is not the user;
+- customer data: a customer's name and anything that identifies its systems;
+- every credential: passwords, tokens, keys, or anything that looks like one.
 
-If any is visible, do not upload it. Tell the user what you saw and where in
-the image, and ask them to crop it or black it out and send it again. Check
-the new image the same way. A description names none of these: write
-"a customer's host", "the user's mail address", never the value. The vault syncs to other devices and some notes
-go to colleagues, so a screenshot that leaks is hard to take back.
+The user's own systems are not on this list. Their host names, domains, IP
+addresses, URLs and the user's own username stay verbatim, in the image as in
+the text, because the next run needs them.
+
+If anything on the list is visible, do not upload it. Tell the user what you
+saw and where in the image, and ask them to crop it or black it out and send
+it again. Check the new image the same way. A description names none of
+these: write "a customer's host", "a colleague's mail address", never the
+value. The vault syncs to other devices and some notes go to colleagues, so a
+screenshot that leaks is hard to take back.
 
 A clean screenshot goes to the folder in `ariadne.attachments`, under a name
 that says what it shows (`backup-job-settings.png`, not `image1.png`), and
 the log entry embeds it at the step it belongs to. Through the connector:
 ask its upload tool for a link to that path, send the file to the link from
 the sandbox that holds it, and then write the embed. A link that has expired
-or was refused is not retried blindly: ask for a new one once, and if that
-fails too, describe the image in words and say so.
+is not retried blindly: ask for a new one once. When the tool refuses the
+path because the name exists or the basename is taken anywhere in the vault,
+pick a new name (add a counter, `backup-job-settings-2.png`) and ask once
+more. If the second try fails too, describe the image in words and say so.
 
 ## The ideal path
 
@@ -167,9 +187,11 @@ also goes into the log as a dated entry.
 
 Write both notes for a reader who was not there. Concrete values instead of
 "the setting", the exact error instead of "an error". When a prose checker is
-installed, run it on both notes before you hand them over. Keep the whole
-screenshot checklist out of both notes, in the text as in the images:
-customer, company and person names that are not the user's own, mail
-addresses, host names, domains, IP addresses and URLs of internal systems,
-and usernames, keys, tokens or anything that looks like a credential. Some
-notes go to colleagues.
+installed, run it on both notes before you hand them over.
+
+The user's own systems stay verbatim in both notes: the exact command with
+its host name, the URL, the IP address, the error message word for word. Keep
+the screenshot checklist out of both notes, in the text as in the images:
+personal data of third parties such as customers and colleagues, customer
+data, and every credential (passwords, tokens, keys). Some notes go to
+colleagues.
