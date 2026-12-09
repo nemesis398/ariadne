@@ -9,9 +9,15 @@
       "folder": "Home",
       "language": "en",
       "shape": "One note per machine or service, runbooks beside them."
+    },
+    "Journal": {
+      "folder": "Journal",
+      "language": "en",
+      "shape": "Dated private notes; no role writes here."
     }
   },
   "ariadne": {
+    "areas": ["Work", "Home"],
     "hubType": "runbook",
     "logSuffix": { "de": "Verlauf", "en": "Log" },
     "attachments": "attachments/{area}",

@@ -7,5 +7,5 @@
   checks each screenshot for names, mail addresses and host names before it
   is filed, and distills the ideal path from the log for the user's review.
 - The vault's own folders, languages and note settings come from
-  `.vault-roles.json` at the vault root; `config.example.json` shows its
-  shape.
+  `AI/vault-roles.json` in the vault by default, and `ariadne.areas` limits
+  the areas the skill writes to; `config.example.json` shows the shape.
