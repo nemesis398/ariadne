@@ -1,13 +1,30 @@
 # ariadne
 
-A [Claude Code](https://claude.com/claude-code) skill for guided
-problem-solving in an [Obsidian](https://obsidian.md) vault. Claude works
-through a problem with you one step at a time and keeps the record in the
-vault while you work: a dated log of every step, detour and reason, and at
-the end the ideal path for next time, distilled from the log for your review.
+Works through a problem with you step by step, keeps a log on the way, and writes down the best path for next time. A skill for [Claude Code](https://claude.com/claude-code) and an [Obsidian](https://obsidian.md) vault.
 
-The name is the thread through the labyrinth: the log is the thread, the
-ideal path the way out.
+## Why
+
+After a long evening the thing works, and half a year later you have to do it again. What you need then is the short way, and what cost the time. Both are hard to write down afterward, so ariadne writes the log while you work, and takes the short way from it at the end.
+
+The name is the thread through the labyrinth: the log is the thread, the ideal path the way out.
+
+## An example
+
+An entry in the log (an invented one):
+
+```markdown
+## 2026-03-14 09:20 Restore one file from the backup
+
+`restic restore latest --target /tmp/check --include /srv/notes`
+
+Came back: `Fatal: wrong password or no key found`.
+
+Detour: `RESTIC_PASSWORD_FILE` still pointed at the password of the old
+repository. Pointing it at the new file fixed it. Next: the same restore again,
+because a backup only counts once a file has come back from it.
+```
+
+At the end, the note for next time holds the prerequisites, the steps, how to tell that it worked, and the old password file under the pitfalls.
 
 ## What it does
 
